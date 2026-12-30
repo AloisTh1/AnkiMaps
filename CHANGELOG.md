@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v2.8.1 (2026-12-30)
+
+### Bug Fixes
+
+- Redraw the logo with clean edges and no empty margins
+  ([#9](https://github.com/AloisTh1/AnkiMaps/pull/9),
+  [`17f54e9`](https://github.com/AloisTh1/AnkiMaps/commit/17f54e9d9350580c5df8ed7921549e9fdeb7a733))
+
+
 ## v2.8.0 (2026-10-12)
 
 ### Bug Fixes
