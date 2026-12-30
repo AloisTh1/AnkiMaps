@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v2.8.3 (2026-12-30)
+
+### Bug Fixes
+
+- Outline the logo's letters in white so they stand out on dark backgrounds
+  ([#11](https://github.com/AloisTh1/AnkiMaps/pull/11),
+  [`0c16014`](https://github.com/AloisTh1/AnkiMaps/commit/0c16014ba868227b396523d68c82b34825187ab6))
+
+
 ## v2.8.2 (2026-12-30)
 
 ### Bug Fixes
