@@ -10,6 +10,7 @@ from anki.errors import FilteredDeckError
 from anki.notes import Note, NoteId
 from aqt import QObject, dialogs, gui_hooks, mw, pyqtSignal
 from aqt.operations import QueryOp
+from aqt.qt import QAction
 from aqt.utils import showCritical, showInfo, showWarning
 
 from ..common.constants import ANKIMAPS_CONSTANTS
@@ -597,6 +598,7 @@ class MindmapController(QObject):
 
         if rebuild_result.count > 0:
             self._review_deck_id = deck_id
+            self._total_review_count = rebuild_result.count
             mw.col.decks.select(self._review_deck_id)
             mw.moveToState("review")
             mw.activateWindow()
@@ -665,10 +667,16 @@ class MindmapController(QObject):
 
     def open_add_note_dialog(self):
         if browser := dialogs.open("Browser", mw):
-            menu = browser.form.menu_Notes
-            menu.addSeparator()
-            action = menu.addAction("Add to AnkiMaps")
-            action.setShortcut("ctrl+m")
+            # The Browser stays open between maps: a second action with Ctrl+M would disable the shortcut.
+            if action := browser.findChild(QAction, "ankimaps_add_notes"):
+                action.triggered.disconnect()
+            else:
+                menu = browser.form.menu_Notes
+                menu.addSeparator()
+                action = QAction("Add to AnkiMaps", browser)
+                action.setObjectName("ankimaps_add_notes")
+                action.setShortcut("ctrl+m")
+                menu.addAction(action)
             action.triggered.connect(lambda: self.save_selected_notes(browser.selectedNotes()))
 
     def edit_notes(self, note_ids: Union[list[int], list[NoteId]]):
