@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v2.8.2 (2026-12-30)
+
+### Bug Fixes
+
+- Share suspended notes, and repair the S and Ctrl+M shortcuts
+  ([#10](https://github.com/AloisTh1/AnkiMaps/pull/10),
+  [`8241930`](https://github.com/AloisTh1/AnkiMaps/commit/8241930bf2095ba3c65df8179e63601191a31a5a))
+
+
 ## v2.8.1 (2026-12-30)
 
 ### Bug Fixes
