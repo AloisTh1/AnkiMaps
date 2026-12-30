@@ -1,11 +1,9 @@
 import logging
 import os
-from datetime import datetime
 from typing import Union
 
 from anki.cards import CardId
-from anki.collection import Collection
-from anki.decks import Deck, DeckId, FilteredDeckConfig
+from anki.collection import Collection, ExportAnkiPackageOptions, NoteIdsLimit
 from anki.errors import NotFoundError
 from anki.notes import Note, NoteId
 from aqt import mw
@@ -115,62 +113,20 @@ class AnkiRepository:
 
     def export_notes_to_apkg(self, note_ids: list[NoteId], destination_file_path: str) -> None:
         """
-        Exports notes as an .apkg by building a temporary filtered deck.
+        Exports notes as an .apkg, suspended and buried cards included.
         """
         if not note_ids:
             raise ValueError("No notes selected for export.")
         if not self._ensure_collection():
             raise RuntimeError("Collection is not available.")
 
-        destination_dir = os.path.dirname(destination_file_path)
-        if destination_dir:
-            os.makedirs(destination_dir, exist_ok=True)
-
-        note_ids_unique = list(dict.fromkeys(int(note_id) for note_id in note_ids))
-        export_deck_name = f"AnkiMaps Bundle Export {datetime.now().strftime('%Y%m%d_%H%M%S')}"
-
-        deck_id: DeckId = DeckId(0)
-        try:
-            deck_id = DeckId(self.collection.decks.new_filtered(name=export_deck_name))
-            deck = self.collection.sched.get_or_create_filtered_deck(deck_id)
-            deck.config.reschedule = False
-
-            search_order = getattr(
-                Deck.Filtered.SearchTerm.Order, "ADDED", Deck.Filtered.SearchTerm.Order.DUE
-            )
-            search_terms = []
-            chunk_size = 500
-            for index in range(0, len(note_ids_unique), chunk_size):
-                chunk = note_ids_unique[index : index + chunk_size]
-                search_text = " or ".join(f"nid:{note_id}" for note_id in chunk)
-                search_terms.append(
-                    FilteredDeckConfig.SearchTerm(
-                        search=search_text,
-                        limit=9999,
-                        order=search_order,
-                    )
-                )
-
-            del deck.config.search_terms[:]
-            deck.config.search_terms.extend(search_terms)
-            self.collection.sched.add_or_update_filtered_deck(deck=deck)
-            self.collection.sched.rebuild_filtered_deck(deck_id)
-
-            from anki.exporting import AnkiPackageExporter
-
-            exporter = AnkiPackageExporter(self.collection)
-            exporter.did = deck_id
-            if hasattr(exporter, "includeSched"):
-                exporter.includeSched = True
-            if hasattr(exporter, "includeMedia"):
-                exporter.includeMedia = True
-            exporter.exportInto(destination_file_path)
-        finally:
-            if deck_id and int(deck_id) > 0:
-                try:
-                    self.collection.decks.remove([deck_id])
-                except Exception as exc:
-                    logger.warning(f"Could not clean temporary export deck '{export_deck_name}': {exc}")
+        self.collection.export_anki_package(
+            out_path=destination_file_path,
+            options=ExportAnkiPackageOptions(
+                with_scheduling=True, with_deck_configs=True, with_media=True, legacy=False
+            ),
+            limit=NoteIdsLimit(note_ids),
+        )
 
     def import_apkg(self, package_path: str) -> None:
         """

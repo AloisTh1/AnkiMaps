@@ -74,7 +74,6 @@ class MindMapAddon:
         initialize_user_directories()
         self._mindmap_controller: Optional[MindmapController] = None
         self._view: Optional[MindMapWindow] = None
-        self.review_action: Optional[QAction] = None
         self.notes_to_add_on_load: Optional[List[NoteId]] = None
         self.landing_controller: Optional[LandingPageController] = None
         self.landing_dialog = None
@@ -103,11 +102,8 @@ class MindMapAddon:
                     )
 
             self._mindmap_controller.cleanup()
-        if self.review_action and mw:
-            mw.removeAction(self.review_action)
         self._mindmap_controller = None
         self._view = None
-        self.review_action = None
 
     def _on_editor_update(self, note: "Note"):
         if self._mindmap_controller:
@@ -459,11 +455,6 @@ class MindMapAddon:
                 qconnect(self._view.undo_requested, c.undo)
                 qconnect(self._view.redo_requested, c.redo)
 
-                self.review_action = QAction("Toggle AnkiMaps Review", mw)
-                self.review_action.setShortcut(QKeySequence("s"))
-                qconnect(self.review_action.triggered, c.toggle_review)
-                if mw:
-                    mw.addAction(self.review_action)
                 qconnect(self._view.anki_review_session_requested, c.toggle_review)
 
                 qconnect(c.review_state_changed, self._view._on_review_state_changed)

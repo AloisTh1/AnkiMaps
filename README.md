@@ -46,6 +46,15 @@ Package notes:
 - No top-level wrapper folder in the archive.
 - `__pycache__`, `*.pyc`, and `*.pyo` are excluded from packaging.
 
+## Test
+
+```sh
+uv run python -m unittest discover -s tests
+sh tests/e2e.sh
+```
+
+The second one drives the built add-on in a throwaway Anki profile: making a map, reviewing, sharing, backups, and recovery after a crash. It needs Linux and a system-wide Anki.
+
 ## Release Automation
 
 Releases are automated on pushes to `main` through `.github/workflows/release.yml`.
