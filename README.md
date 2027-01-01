@@ -1,6 +1,6 @@
 # AnkiMaps
 
-![AnkiMaps logo](assets/packaging/logo_normal.png)
+<p align="center"><img src="assets/packaging/logo_normal.png" alt="AnkiMaps logo" width="420"></p>
 
 AnkiMaps brings mind maps directly into Anki so you can visualize concepts, connect ideas, and review with better context.
 
