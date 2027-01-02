@@ -2,6 +2,20 @@
 
 <!-- version list -->
 
+## v2.8.4 (2027-01-02)
+
+### Bug Fixes
+
+- Remove leftover links from the release notes, now called What's New
+  ([#12](https://github.com/AloisTh1/AnkiMaps/pull/12),
+  [`e31df12`](https://github.com/AloisTh1/AnkiMaps/commit/e31df12bb13a9f1d6b734b1a6ae23b5f0484ea0f))
+
+### Documentation
+
+- Center the logo in the README ([#13](https://github.com/AloisTh1/AnkiMaps/pull/13),
+  [`3a4568a`](https://github.com/AloisTh1/AnkiMaps/commit/3a4568abff9ac212e692346d7f9208cfa676287c))
+
+
 ## v2.8.3 (2026-12-30)
 
 ### Bug Fixes
