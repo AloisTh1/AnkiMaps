@@ -181,11 +181,10 @@ class LandingWindow(QDialog):
         self.theme_selector.setCurrentText(self._theme_mode)
         header_controls.addWidget(self.theme_selector)
 
-        self.show_news_button = QPushButton("Show News")
+        self.show_news_button = QPushButton("What's New")
         self.show_news_button.setObjectName("btn_show_news")
         self.show_news_button.setCheckable(True)
         self.show_news_button.setChecked(show_news_on_open)
-        self.show_news_button.setText("Hide News" if show_news_on_open else "Show News")
         header_controls.addWidget(self.show_news_button)
 
         self.support_button = QPushButton("Support")
@@ -203,7 +202,7 @@ class LandingWindow(QDialog):
         self.lost_mindmaps_button = QPushButton("READ THIS IF YOU LOST YOUR MINDMAPS !")
         self.lost_mindmaps_button.setObjectName("btn_lost_mindmaps")
 
-        self.news_group = QGroupBox("News")
+        self.news_group = QGroupBox("What's New")
         news_layout = QVBoxLayout()
         news_layout.setSpacing(8)
         news_layout.addWidget(self.lost_mindmaps_button)
@@ -708,7 +707,6 @@ class LandingWindow(QDialog):
 
     def _on_show_news_toggled(self, checked: bool) -> None:
         self.news_group.setVisible(checked)
-        self.show_news_button.setText("Hide News" if checked else "Show News")
 
     def update_mindmaps(
         self,

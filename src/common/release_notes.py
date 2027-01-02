@@ -53,15 +53,15 @@ def parse_changelog_releases(changelog_text: str) -> list[ChangelogRelease]:
 
 
 def clean_changelog_body(body: str) -> str:
+    """Keeps what is new and fixed, without the links to the code."""
+    body = re.sub(r"\s*\(\[(?:[^()]|\([^()]*\))*\)", "", body)
+    sections = re.split(r"^### ", body, flags=re.M)
     lines: list[str] = []
-    for raw_line in body.splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("([`"):
-            continue
-        line = re.sub(r"\s+\(\[`[0-9a-f]+`]\([^)]+\)\)", "", line)
-        if line.startswith("### "):
-            line = line[4:]
-        lines.append(line)
+    for name, label in (("Features", "New"), ("Bug Fixes", "Fixed")):
+        for section in sections:
+            title, _, text = section.partition("\n")
+            if title.strip() == name:
+                lines += [label, *(line.strip() for line in text.splitlines() if line.strip())]
     return "\n".join(lines)
 
 
