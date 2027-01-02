@@ -11,6 +11,7 @@ from aqt import QKeySequence, Qt, gui_hooks, mw, qconnect
 from aqt.qt import QAction, QDesktopServices, QDialog, QFileDialog, QUrl
 from aqt.utils import showInfo, showWarning
 
+from . import update
 from .src.common.constants import ANKIMAPS_CONSTANTS
 from .src.common.release_notes import build_release_notes
 from .src.common.io import (
@@ -473,3 +474,6 @@ action.setShortcut(QKeySequence("Ctrl+Shift+M"))
 qconnect(action.triggered, mindmap_addon.open_mindmap_ui)
 if mw:
     mw.form.menuTools.addAction(action)
+    gui_hooks.profile_did_open.append(
+        lambda: update.check("AnkiMaps", mw.addonManager.addonFromModule(__name__), "AnkiMaps")
+    )
