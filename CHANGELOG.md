@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v2.9.0 (2027-01-02)
+
+### Features
+
+- Offer new versions from GitHub when Anki starts
+  ([#14](https://github.com/AloisTh1/AnkiMaps/pull/14),
+  [`6ded41c`](https://github.com/AloisTh1/AnkiMaps/commit/6ded41cee5544f6aeb9fe320718cadbb906bffe5))
+
+
 ## v2.8.4 (2027-01-02)
 
 ### Bug Fixes
